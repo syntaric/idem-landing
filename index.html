@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Analytics: none yet. Idem gets its own Google Analytics measurement ID
+         (Unio's is not reused). When it exists, put the gtag snippet here and
+         in thanks.html, as on the Unio page. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idem | Patient identity registry for hospitals and regions</title>
+    <meta name="description" content="Idem is a patient identity registry for hospitals and regions. It links the patient records that belong to the same person, so an application that knows one patient number gets the others. It implements IHE PIXm, PDQm and PMIR on FHIR R4, and XCPD between communities.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://idem.syntaric.com/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://idem.syntaric.com/">
+    <meta property="og:title" content="Idem | Patient identity registry for hospitals and regions">
+    <meta property="og:description" content="A patient identity registry on FHIR R4 that implements IHE PMIR, PIXm, PDQm and XCPD.">
+    <meta property="og:image" content="https://idem.syntaric.com/images/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="Idem">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Idem | Patient identity registry for hospitals and regions">
+    <meta name="twitter:description" content="A patient identity registry on FHIR R4 that implements IHE PMIR, PIXm, PDQm and XCPD.">
+    <meta name="twitter:image" content="https://idem.syntaric.com/images/share.png">
+
+    <!-- Icons -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0c2842">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- JSON-LD: SoftwareApplication + Organization + WebSite -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://idem.syntaric.com/#software",
+          "name": "Idem",
+          "softwareVersion": "1.1.0",
+          "applicationCategory": "HealthApplication",
+          "operatingSystem": "Linux, Docker",
+          "url": "https://idem.syntaric.com/",
+          "description": "A patient identity registry on FHIR R4 that implements the IHE PMIR, PIXm, PDQm and XCPD profiles.",
+          "publisher": { "@id": "https://syntaric.com/#organization" }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://syntaric.com/#organization",
+          "name": "Syntaric",
+          "url": "https://syntaric.com/",
+          "logo": "https://syntaric.com/assets/brand/syntaric-512.png",
+          "email": "info@syntaric.com",
+          "sameAs": ["https://www.linkedin.com/in/andrejcgasper/"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://idem.syntaric.com/#website",
+          "url": "https://idem.syntaric.com/",
+          "name": "Idem",
+          "publisher": { "@id": "https://syntaric.com/#organization" }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================= TOP BAR ================= -->
+<div class="topbar">
+  <div class="container">
+    <span>The Idem demo environment is online.</span>
+    <a href="https://idem-console.syntaric.com/" target="_blank" rel="noopener">Open the console</a>
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/"><img src="etc/idem-by-syntaric.svg" alt="Idem by Syntaric" width="148" height="48"></a>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+      <a href="#platform">Platform</a>
+      <a href="#how">How it works</a>
+      <a href="#console">Console</a>
+      <a href="#standards">Standards</a>
+      <a href="#communities">Communities</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-right">
+      <a class="header-link" href="#contact">Contact</a>
+      <a class="btn btn-primary" href="#contact">Request a demo <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" onclick="document.body.classList.toggle('nav-open');this.setAttribute('aria-expanded',document.body.classList.contains('nav-open'))">
+      <span class="sr-only">Menu</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-photo" aria-hidden="true">
+    <img src="images/photos/wristband.jpg" alt="" width="3600" height="1300" fetchpriority="high">
+  </div>
+  <div class="container hero-inner">
+    <h1>A patient identity registry for hospitals and regions</h1>
+    <p>
+      Hospitals and clinics each give the same person a different patient
+      number. Idem receives their patient records and links those that belong
+      to the same person. An application sends the number it knows and gets
+      the others back. Idem implements IHE PIXm, PDQm and PMIR on FHIR R4, and
+      XCPD between communities.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="#contact">Request a demo <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost btn-lg" href="#how">How it works</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FIRST LOOK: THE CONSOLE ================= -->
+<!-- The console screenshots on this page are of a throwaway Idem with fictional
+     patients. See README, "The console captures". -->
+<section class="shot-section">
+  <div class="container">
+    <div class="window window-lg">
+      <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>idem.example.org/ui/patients</span></div>
+      <img src="images/console/person.png" width="2560" height="1760" alt="The Idem console showing the patient Anna Jansen. A graph joins her three records: the records of Hospital A and Hospital B by an equal national number, and the records of Hospital B and Clinic C by an equal Hospital B number. A list below the graph gives the reason for each link.">
+    </div>
+    <p class="shot-caption">A patient in the Idem console. Her records at Hospital A and Hospital B hold the same national number, and her record at Clinic C holds her Hospital B number. Idem therefore answers for the three records as one person. The patient is fictional.</p>
+  </div>
+</section>
+
+<!-- ================= WHO WE HELP ================= -->
+<section class="section" id="audience">
+  <div class="container split">
+    <div class="split-label">
+      <h2>Who Idem is for</h2>
+    </div>
+    <div class="split-cols">
+      <div class="split-col">
+        <svg class="big-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42h36"/><path d="M10 42V16l14-8 14 8v26"/><path d="M19 42V31h10v11"/><path d="M24 18v6M21 21h6"/></svg>
+        <h3>Regions and health networks</h3>
+        <p>Run one registry for the community. Every hospital keeps its own patient numbers, and applications find the same person under all of them.</p>
+        <a class="link" href="#how">How it works</a>
+      </div>
+      <div class="split-col">
+        <svg class="big-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42V10a3 3 0 0 1 3-3h26a3 3 0 0 1 3 3v32"/><path d="M4 42h40"/><path d="M17 14h4M27 14h4M17 22h4M27 22h4M17 30h4M27 30h4"/><path d="M21 42v-7h6v7"/></svg>
+        <h3>Hospitals and care organisations</h3>
+        <p>Connect the patient administrations of your departments and sites. Each one keeps registering its own patients, and Idem tells which of their records belong to the same person.</p>
+        <a class="link" href="#platform">What Idem does</a>
+      </div>
+      <div class="split-col">
+        <svg class="big-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 18l-8 6 8 6M32 18l8 6-8 6M28 10l-8 28"/></svg>
+        <h3>Application vendors and integrators</h3>
+        <p>Build against the IHE PIXm, PDQm and PMIR interfaces on FHIR R4 instead of the proprietary API of a master patient index.</p>
+        <a class="link" href="#standards">Standards and conformance</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section section-soft" id="how">
+  <div class="container">
+    <div class="centered-head">
+      <h2>How Idem works</h2>
+      <p>
+        Sources report their patients as they register and change them. Idem keeps
+        every record as its source sent it and works out, when it is asked, which
+        records belong to the same person.
+      </p>
+    </div>
+
+    <figure class="arch">
+      <svg viewBox="0 0 1120 440" role="img" aria-label="Three sources feed their patients into the Idem registry. A clinical application and a registration desk ask the registry, and a subscribed system is told of changes">
+        <defs>
+          <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#153a5c"/>
+            <stop offset="1" stop-color="#0c2842"/>
+          </linearGradient>
+          <filter id="soft" x="-10%" y="-10%" width="120%" height="130%">
+            <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0c2842" flood-opacity=".12"/>
+          </filter>
+          <marker id="m-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0 1 L9 5 L0 9 z" fill="#8a97a6"/>
+          </marker>
+          <!-- markers cannot read CSS variables in every browser: this is --accent -->
+          <marker id="m-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0 1 L9 5 L0 9 z" fill="#5a4fcf"/>
+          </marker>
+        </defs>
+
+        <!-- sources -->
+        <text class="a-head" x="150" y="70" text-anchor="middle">Sources</text>
+        <g class="a-cdr" filter="url(#soft)">
+          <rect x="60" y="92" width="180" height="56" rx="12"/>
+          <text class="n" x="150" y="116" text-anchor="middle">Hospital A</text>
+          <text class="s" x="150" y="136" text-anchor="middle">patient administration</text>
+        </g>
+        <g class="a-cdr" filter="url(#soft)">
+          <rect x="60" y="192" width="180" height="56" rx="12"/>
+          <text class="n" x="150" y="216" text-anchor="middle">Hospital B</text>
+          <text class="s" x="150" y="236" text-anchor="middle">patient administration</text>
+        </g>
+        <g class="a-cdr" filter="url(#soft)">
+          <rect x="60" y="292" width="180" height="56" rx="12"/>
+          <text class="n" x="150" y="316" text-anchor="middle">Clinic C</text>
+          <text class="s" x="150" y="336" text-anchor="middle">patient administration</text>
+        </g>
+
+        <!-- feeds into the registry -->
+        <path class="a-line-t" d="M242 120 C300 120, 300 220, 356 220" marker-end="url(#m-accent)"/>
+        <path class="a-line-t" d="M242 220 L356 220" marker-end="url(#m-accent)"/>
+        <path class="a-line-t" d="M242 320 C300 320, 300 220, 356 220" marker-end="url(#m-accent)"/>
+        <text class="a-note-t" x="276" y="212" text-anchor="middle">feed</text>
+
+        <!-- registry -->
+        <g filter="url(#soft)">
+          <rect x="360" y="120" width="400" height="200" rx="20" fill="url(#gw)"/>
+        </g>
+        <image href="etc/idem-mark-light.svg" x="538" y="136" width="44" height="44"/>
+        <text class="a-gw" x="560" y="212" text-anchor="middle">Idem patient identity registry</text>
+        <g class="a-chip">
+          <rect x="373" y="236" width="70" height="30" rx="15"/><text x="408" y="256" text-anchor="middle">Feed</text>
+          <rect x="449" y="236" width="70" height="30" rx="15"/><text x="484" y="256" text-anchor="middle">Link</text>
+          <rect x="525" y="236" width="70" height="30" rx="15"/><text x="560" y="256" text-anchor="middle">Query</text>
+          <rect x="601" y="236" width="70" height="30" rx="15"/><text x="636" y="256" text-anchor="middle">Notify</text>
+          <rect x="677" y="236" width="70" height="30" rx="15"/><text x="712" y="256" text-anchor="middle">Audit</text>
+        </g>
+
+        <!-- applications ask; a subscriber is told -->
+        <path class="a-line" d="M878 120 C820 120, 820 200, 766 200" marker-end="url(#m-grey)"/>
+        <path class="a-line" d="M878 220 L766 220" marker-end="url(#m-grey)"/>
+        <path class="a-line-t" d="M762 240 C820 240, 820 320, 876 320" marker-end="url(#m-accent)"/>
+        <text class="a-note" x="838" y="208" text-anchor="middle">ask</text>
+        <text class="a-note-t" x="792" y="304" text-anchor="middle">notify</text>
+
+        <!-- applications -->
+        <text class="a-head" x="970" y="70" text-anchor="middle">Applications</text>
+        <g class="a-app" filter="url(#soft)">
+          <rect x="880" y="92" width="180" height="56" rx="12"/>
+          <text class="n" x="970" y="116" text-anchor="middle">Clinical application</text>
+          <text class="s" x="970" y="136" text-anchor="middle">asks for other identifiers</text>
+        </g>
+        <g class="a-app" filter="url(#soft)">
+          <rect x="880" y="192" width="180" height="56" rx="12"/>
+          <text class="n" x="970" y="216" text-anchor="middle">Registration desk</text>
+          <text class="s" x="970" y="236" text-anchor="middle">searches by demographics</text>
+        </g>
+        <g class="a-app" filter="url(#soft)">
+          <rect x="880" y="292" width="180" height="56" rx="12"/>
+          <text class="n" x="970" y="316" text-anchor="middle">Subscribed system</text>
+          <text class="s" x="970" y="336" text-anchor="middle">is told of changes</text>
+        </g>
+
+        <text class="a-note" x="560" y="400" text-anchor="middle">Idem works out the links when it is asked, from equal values in trusted identifier domains.</text>
+      </svg>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-no">01</span>
+        <h3>Sources feed their patients</h3>
+        <p>Hospitals and other sources send new, changed, merged and deleted patients as IHE feed messages (ITI-93), or feed one identifier domain directly (ITI-104).</p>
+      </div>
+      <div class="step">
+        <span class="step-no">02</span>
+        <h3>Records are linked on trusted identifiers</h3>
+        <p>Two records belong together when they hold an equal value in a domain you have marked as trusted, such as a national number. The order in which records arrive makes no difference.</p>
+      </div>
+      <div class="step">
+        <span class="step-no">03</span>
+        <h3>Applications ask</h3>
+        <p>An application asks for a person's other identifiers (ITI-83), searches by demographics (ITI-78) or requests graded candidates with <code>$match</code> (ITI-119).</p>
+      </div>
+      <div class="step">
+        <span class="step-no">04</span>
+        <h3>Subscribers are told of changes</h3>
+        <p>A system that has subscribed (ITI-94) receives a message when a patient it follows changes. Delivery is at least once, and in order for each patient.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMUNITIES, AND UNIO ================= -->
+<section class="section" id="communities">
+  <div class="container feature">
+    <div class="feature-text">
+      <div class="tags"><span>XCPD</span><span>ITI-55</span><span>Unio</span></div>
+      <h2>Each community runs its own Idem</h2>
+      <p>
+        A registry belongs to one community and holds that community's patients.
+        When a patient is treated in two communities, their registries answer each
+        other over IHE XCPD (ITI-55) with mutual TLS. Idem implements both
+        gateways, the one that asks and the one that answers.
+      </p>
+      <p>
+        A patient with an identifier that both communities know, such as a national
+        number, is found by it. For a patient without one, Idem can ask the other
+        community by name, birth date and gender. This sends personal data to
+        another organisation, so it is switched off by default and needs an
+        agreement between the two organisations. A match can be recorded. Idem then
+        keeps the recorded identifiers in step when the other community merges or
+        corrects the patient. It does not store that community's demographics.
+      </p>
+      <p>
+        <a href="https://unio.syntaric.com/">Unio</a>, the openEHR federation
+        gateway that is also a Syntaric product, uses Idem to find a patient's
+        records. It asks each community's Idem which identifiers the patient has,
+        and reads the records from the repositories with them.
+      </p>
+      <ul class="dots">
+        <li>Both gateways are off by default, and each community is known by its client certificate</li>
+        <li>A search by name is started only by a client you have listed, and sends no address and no local identifier</li>
+        <li>It is a match only if name, birth date and gender are equal and nothing contradicts it</li>
+        <li>Recorded identifiers are checked again at the other community every night</li>
+      </ul>
+      <a class="btn btn-outline" href="https://unio.syntaric.com/">More about Unio</a>
+    </div>
+
+    <figure class="feature-figure">
+      <svg viewBox="0 0 600 470" role="img" aria-label="Two communities, each with its own Idem registry fed by its own hospitals. The Unio federation gateway asks both registries for a patient's identifiers. The two registries ask and answer each other over XCPD">
+        <defs>
+          <!-- arrowheads drawn pointing +x; orient="auto" turns them along each path -->
+          <marker id="c-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0 1 L9 5 L0 9 z" fill="#5a4fcf"/>
+          </marker>
+          <marker id="c-unio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0 1 L9 5 L0 9 z" fill="#128a8a"/>
+          </marker>
+          <marker id="c-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0 1 L9 5 L0 9 z" fill="#8a97a6"/>
+          </marker>
+        </defs>
+
+        <!-- the two communities -->
+        <g class="c-frame">
+          <rect x="12" y="112" width="250" height="296" rx="16"/>
+          <text x="30" y="138">Community A</text>
+          <rect x="338" y="112" width="250" height="296" rx="16"/>
+          <text x="570" y="138" text-anchor="end">Community B</text>
+        </g>
+
+        <!-- Unio, in Unio's colour -->
+        <g class="c-unio">
+          <rect x="150" y="14" width="300" height="64" rx="14"/>
+          <text class="t" x="300" y="42" text-anchor="middle">Unio federation gateway</text>
+          <text class="s" x="300" y="62" text-anchor="middle">asks which identifiers a patient has</text>
+        </g>
+        <path class="c-ask" d="M214 80 L156 150" marker-end="url(#c-unio)"/>
+        <path class="c-ask" d="M386 80 L444 150" marker-end="url(#c-unio)"/>
+        <text class="c-lbl-ask" x="170" y="104" text-anchor="end">ITI-83</text>
+        <text class="c-lbl-ask" x="430" y="104">ITI-83</text>
+
+        <!-- the registries -->
+        <g class="c-idem">
+          <rect x="28" y="156" width="218" height="84" rx="14"/>
+          <text class="t" x="137" y="190" text-anchor="middle">Idem A</text>
+          <text class="s" x="137" y="214" text-anchor="middle">registry of community A</text>
+          <rect x="354" y="156" width="218" height="84" rx="14"/>
+          <text class="t" x="463" y="190" text-anchor="middle">Idem B</text>
+          <text class="s" x="463" y="214" text-anchor="middle">registry of community B</text>
+        </g>
+
+        <!-- patient discovery between them -->
+        <text class="c-lbl-req" x="300" y="164" text-anchor="middle">XCPD</text>
+        <text class="c-lbl-req" x="300" y="180" text-anchor="middle">ITI-55</text>
+        <path class="c-req" d="M248 196 L350 196" marker-end="url(#c-accent)"/>
+        <path class="c-res" d="M352 218 L250 218" marker-end="url(#c-grey)"/>
+
+        <!-- the sources of each community -->
+        <path class="c-req" d="M80 318 L104 244" marker-end="url(#c-accent)"/>
+        <path class="c-req" d="M194 318 L170 244" marker-end="url(#c-accent)"/>
+        <path class="c-req" d="M406 318 L430 244" marker-end="url(#c-accent)"/>
+        <path class="c-req" d="M520 318 L496 244" marker-end="url(#c-accent)"/>
+        <text class="c-lbl-req" x="137" y="292" text-anchor="middle">feed</text>
+        <text class="c-lbl-req" x="463" y="292" text-anchor="middle">feed</text>
+        <g class="c-src">
+          <rect x="28" y="322" width="104" height="60" rx="12"/>
+          <text class="n" x="80" y="348" text-anchor="middle">Hospital A</text>
+          <text class="s" x="80" y="367" text-anchor="middle">its patients</text>
+          <rect x="142" y="322" width="104" height="60" rx="12"/>
+          <text class="n" x="194" y="348" text-anchor="middle">Clinic C</text>
+          <text class="s" x="194" y="367" text-anchor="middle">its patients</text>
+          <rect x="354" y="322" width="104" height="60" rx="12"/>
+          <text class="n" x="406" y="348" text-anchor="middle">Hospital B</text>
+          <text class="s" x="406" y="367" text-anchor="middle">its patients</text>
+          <rect x="468" y="322" width="104" height="60" rx="12"/>
+          <text class="n" x="520" y="348" text-anchor="middle">Clinic D</text>
+          <text class="s" x="520" y="367" text-anchor="middle">its patients</text>
+        </g>
+
+        <text class="c-note" x="300" y="444" text-anchor="middle">Each registry holds its own patients. Of the other community it records identifiers only.</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= CONSOLE SHOWCASE ================= -->
+<section class="dark" id="console">
+  <div class="container dark-head">
+    <h2>The console for administrators</h2>
+    <p>
+      Idem has a web console for the people who administer the registry. It
+      shows every record, the records that make up one person and the reason
+      for each link. The first screen below lists records that contradict each
+      other and possible duplicates. The second is the audit, which holds the
+      transactions of the clients and what administrators did.
+    </p>
+  </div>
+  <div class="container dark-shots">
+    <div class="window">
+      <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>idem.example.org/ui/review</span></div>
+      <img src="images/console/review.png" width="2024" height="984" loading="lazy" alt="The To review screen of the console. Two records share a Hospital A number and hold different national numbers, so Idem keeps them apart. Two pairs of records have the same name and birth date and nothing that links them.">
+    </div>
+    <div class="window">
+      <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>idem.example.org/ui/audit</span></div>
+      <img src="images/console/audit.png" width="2024" height="984" loading="lazy" alt="The Audit screen of the console: a list of events with the time, the transaction, the client or user and the outcome. Three events are a search and two views of a patient by an administrator. A match request of the client clinic-c was refused.">
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLATFORM / SOLUTIONS ================= -->
+<section class="section" id="platform">
+  <div class="container">
+    <div class="centered-head">
+      <h2>What Idem does</h2>
+      <p>
+        Idem serves any set of systems that know the same people under different
+        numbers. These can be the departments of one institution, the hospitals of
+        a group or the care organisations of a region.
+      </p>
+    </div>
+
+    <article class="solution">
+      <div class="solution-media">
+        <img src="images/photos/registration-desk.jpg" width="1600" height="1071" loading="lazy" alt="A man fills in a form at a registration desk while a member of staff looks on.">
+      </div>
+      <div class="solution-body">
+        <div class="tags"><span>Registry</span><span>PIXm</span><span>PDQm</span></div>
+        <h3>A registry that cross-references patient identifiers</h3>
+        <p>
+          Idem keeps each source's record as it was sent and links records that
+          hold an equal value in a trusted domain. An application asks with the
+          identifier it has and gets the others back, or searches by name and
+          birth date.
+        </p>
+        <ul class="dots">
+          <li>Records are not linked if they differ in a domain where a person has only one value, such as a national number</li>
+          <li>Records are merged only when a source sends a merge message or an administrator merges them in the console</li>
+          <li><code>$match</code> grades each candidate as certain, probable or possible</li>
+        </ul>
+        <a class="btn btn-outline" href="#how">How it works</a>
+      </div>
+    </article>
+
+    <article class="solution">
+      <div class="solution-media solution-media-shot">
+        <img src="images/console/try-it-out.png" width="1112" height="1252" loading="lazy" alt="The answers to one query for identifiers, sent in the console as two clients. The client record-viewer is told the national number, the Hospital B number and the Clinic C number. The client clinic-c is told the Hospital B number and the Clinic C number.">
+      </div>
+      <div class="solution-body">
+        <div class="tags"><span>Release rules</span><span>OAuth2</span><span>Audit</span></div>
+        <h3>Identifier domains are released per client</h3>
+        <p>
+          An identifier domain can be released to named clients only. For every
+          other caller Idem leaves that domain out of cross-references, searches,
+          matches, messages to subscribers, answers to other communities and
+          error messages. In the console an administrator sends a query as two
+          clients and sees what each of them is told.
+        </p>
+        <ul class="dots">
+          <li>An OAuth2 access token with a scope for each IHE transaction</li>
+          <li>A FHIR AuditEvent for every transaction, following its IHE profile</li>
+          <li>The audit event is stored together with the change or query. If it cannot be stored, the transaction fails</li>
+          <li>An administrator sees every identifier in the console, and each patient an administrator views is in the audit</li>
+        </ul>
+        <a class="btn btn-outline" href="#data">How patient data is treated</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= PATIENT DATA BAND ================= -->
+<section class="photo-band" id="data">
+  <div class="photo-band-bg" aria-hidden="true"><img src="images/photos/ward-staff.jpg" alt="" width="2000" height="1333" loading="lazy"></div>
+  <div class="container">
+    <div class="photo-band-head">
+      <h2>How Idem treats patient data</h2>
+      <p>A patient identity registry holds personal data. This is what Idem does with it.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><span class="fact-k">Who merges two records</span><span class="fact-v">Their source, or an administrator</span></div>
+      <div class="fact"><span class="fact-k">Release rules</span><span class="fact-v">Applied to every answer and message</span></div>
+      <div class="fact"><span class="fact-k">Patient data in the logs</span><span class="fact-v">None</span></div>
+      <div class="fact"><span class="fact-k">Another community's demographics</span><span class="fact-v">Not stored</span></div>
+      <div class="fact"><span class="fact-k">Audit</span><span class="fact-v">One event for every transaction</span></div>
+      <div class="fact"><span class="fact-k">Data sent to other systems</span><span class="fact-v">Over https, to configured hosts only</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STANDARDS ================= -->
+<section class="section" id="standards">
+  <div class="container">
+    <div class="centered-head">
+      <h2>Standards and conformance</h2>
+      <p>
+        Idem implements five IHE actors on FHIR R4 (4.0.1). It is built against
+        PMIR 1.6.0, PIXm 3.1.0 and PDQm 3.2.0, and against XCPD as published in
+        the IHE IT Infrastructure Technical Framework.
+      </p>
+    </div>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Conformance table">
+      <table class="conformance">
+        <caption>The IHE actors Idem implements, with their specification and transactions</caption>
+        <thead>
+          <tr><th scope="col">Actor</th><th scope="col">Specification</th><th scope="col">Transactions</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Patient Identity Registry</th>
+            <td>PMIR 1.6.0</td>
+            <td><span class="tx">ITI-78</span><span class="tx">ITI-83</span><span class="tx">ITI-93</span><span class="tx">ITI-94</span><br>ITI-93 both received and sent</td>
+          </tr>
+          <tr>
+            <th scope="row">Patient Identifier Cross-reference Manager</th>
+            <td>PIXm 3.1.0</td>
+            <td><span class="tx">ITI-83</span><span class="tx">ITI-104</span><br>ITI-104 with the Remove Patient option</td>
+          </tr>
+          <tr>
+            <th scope="row">Patient Demographics Supplier</th>
+            <td>PDQm 3.2.0</td>
+            <td><span class="tx">ITI-78</span><span class="tx">ITI-119</span><br>ITI-119 with the Match Operation option</td>
+          </tr>
+          <tr>
+            <th scope="row">Responding Gateway</th>
+            <td>XCPD</td>
+            <td><span class="tx">ITI-55</span><br>Without the Deferred Response option</td>
+          </tr>
+          <tr>
+            <th scope="row">Initiating Gateway</th>
+            <td>XCPD</td>
+            <td><span class="tx">ITI-55</span><br>Synchronous, with demographics only. Started by an ITI-83 query</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <dl class="tx-list">
+      <div><dt><span class="tx">ITI-93</span></dt><dd>Mobile Patient Identity Feed</dd></div>
+      <div><dt><span class="tx">ITI-104</span></dt><dd>Patient Identity Feed FHIR</dd></div>
+      <div><dt><span class="tx">ITI-83</span></dt><dd>Mobile Patient Identifier Cross-reference Query</dd></div>
+      <div><dt><span class="tx">ITI-78</span></dt><dd>Mobile Patient Demographics Query</dd></div>
+      <div><dt><span class="tx">ITI-119</span></dt><dd>Patient Demographics Match</dd></div>
+      <div><dt><span class="tx">ITI-94</span></dt><dd>Subscribe to Patient Updates</dd></div>
+      <div><dt><span class="tx">ITI-55</span></dt><dd>Cross Gateway Patient Discovery</dd></div>
+    </dl>
+
+    <p class="standards-note">
+      Idem's responses, messages, subscriptions, audit events and capability
+      statement are validated against the published IHE profiles in automated
+      tests, on PostgreSQL and on MongoDB. A test with a partner's system or at
+      an IHE Connectathon has not been done.
+    </p>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section section-soft" id="faq">
+  <div class="container split">
+    <div class="split-label">
+      <h2>Frequently asked questions</h2>
+      <p class="split-sub">Short answers, including what Idem does not do.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Does Idem replace our patient administration?</summary>
+        <p>No. Your patient administration systems keep registering patients and stay the source of their own records. They report those records to Idem, and Idem tells which records in different systems belong to the same person. It does not create a master patient number. If a source feeds one, it is stored and returned like any other identifier.</p>
+      </details>
+      <details>
+        <summary>Does Idem have a user interface?</summary>
+        <p>Yes. Idem has a web <a href="#console">console</a> for the people who administer the registry. It is off by default. Administrators sign in with OpenID Connect and need a role of their own. An administrator sees every record, whatever the release rules say, and can create, correct, merge and delete records. Whatever shows patient data or changes something is recorded in the audit with the administrator's user name. Clinical applications call the API.</p>
+      </details>
+      <details>
+        <summary>Which standards and versions does it implement?</summary>
+        <p>IHE PMIR 1.6.0, PIXm 3.1.0 and PDQm 3.2.0 on FHIR R4 (4.0.1), and XCPD patient discovery (ITI-55) for work between communities. The <a href="#standards">table above</a> lists the actors and transactions. HL7 v2 is not supported.</p>
+      </details>
+      <details>
+        <summary>How are records matched?</summary>
+        <p>Deterministically. Two records are linked when they hold an equal value in an identifier domain you have marked as trusted, such as a national number. Records with different values in a domain where a person has only one are not linked. Rules on demographics exist, for example equal family name, given name, birth date and gender, and are off by default. Probabilistic matching is not supported.</p>
+      </details>
+      <details>
+        <summary>What happens when a source merges two patients?</summary>
+        <p>Records are merged when a source sends a merge message, or when an administrator merges them in the console. Idem does not merge records on its own. After a merge the surviving record answers with the identifiers of the merged one and is found by them, and subscribers receive the change.</p>
+      </details>
+      <details>
+        <summary>Who can see which identifier?</summary>
+        <p>You decide for each identifier domain. A domain with a release list is shown to the clients on that list. For every other caller Idem leaves it out of its answers. Callers authenticate with an OAuth2 access token that carries a scope for each transaction they may use, and every transaction is recorded as a FHIR AuditEvent.</p>
+      </details>
+      <details>
+        <summary>How do two communities work together?</summary>
+        <p>Each community runs its own Idem. A patient with an identifier both communities know is found by it. For other patients, one Idem can ask the other over XCPD by name, birth date and gender. That is off by default, because it sends personal data to another organisation and needs an agreement with it. It counts as a match only if the other side returns exactly one person with the same name, birth date and gender, so some patients will not be found, for example when one side has a second given name and the other does not.</p>
+      </details>
+      <details>
+        <summary>How does Idem work with Unio?</summary>
+        <p>Unio is Syntaric's openEHR federation gateway. From version 1.2.0 it can use Idem as its patient index. It asks each community's Idem for the identifiers of a patient and queries the openEHR repositories with them. For a patient without a shared identifier it leaves the search to Idem. Unio does not receive the name or the birth date.</p>
+      </details>
+      <details>
+        <summary>Which databases does it support?</summary>
+        <p>PostgreSQL and MongoDB. MongoDB has to run as a replica set, for which one node is enough. Encryption of the stored data is left to the database. Encryption of single fields is not part of Idem.</p>
+      </details>
+      <details>
+        <summary>Where does Idem run?</summary>
+        <p>Idem is delivered as a Docker image. The organisation that operates the registry runs it in the infrastructure of its choice, as one node or as several behind a load balancer.</p>
+      </details>
+      <details>
+        <summary>How do we get it?</summary>
+        <p>Idem is developed and supported by Syntaric. Use the <a href="#contact">form below</a> to ask for a demonstration, a technical briefing or commercial information.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section" id="contact">
+  <div class="container contact">
+    <div class="contact-copy">
+      <h2>Contact us</h2>
+      <p>
+        Use this form to ask for a demonstration, a technical briefing for your IT
+        department or commercial information.
+      </p>
+      <p class="contact-meta">
+        Idem is developed by Syntaric.<br>
+        <a href="mailto:info@syntaric.com">info@syntaric.com</a>
+      </p>
+    </div>
+    <!-- Posts to the Cloudflare Worker in ../worker. Set the action to the
+         worker's URL after `npm run deploy` (see README). -->
+    <form class="contact-form" id="contact-form" action="https://idem-contact.syntaric.workers.dev/" method="POST">
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <fieldset>
+        <legend>I would like</legend>
+        <label class="choice"><input type="radio" name="kind" value="A demonstration" checked><span>A demonstration</span></label>
+        <label class="choice"><input type="radio" name="kind" value="A technical briefing for IT"><span>A technical briefing for IT</span></label>
+        <label class="choice"><input type="radio" name="kind" value="Commercial information"><span>Commercial information</span></label>
+      </fieldset>
+      <div class="field-row">
+        <label>Name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Organisation<input type="text" name="org" autocomplete="organization"></label>
+      </div>
+      <label>Work email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Message <span class="opt">(optional)</span><textarea name="message" rows="3"></textarea></label>
+      <button class="btn btn-primary btn-lg" type="submit">Send request <span class="arrow" aria-hidden="true">→</span></button>
+      <p class="form-note">We use these details only to respond to your request. We usually reply within two working days. You can also write to <a href="mailto:info@syntaric.com">info@syntaric.com</a>.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= CLOSING CTA ================= -->
+<section class="cta">
+  <div class="container cta-inner">
+    <h2>Ask us for a demonstration of Idem</h2>
+    <a class="btn btn-white btn-lg" href="#contact">Request a demo <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="etc/idem-logo-light.svg" alt="Idem" width="403" height="120">
+      <p>A patient identity registry on FHIR R4 that implements IHE PMIR, PIXm, PDQm and XCPD, developed by Syntaric.</p>
+      <a class="footer-signature" href="https://syntaric.com/" target="_blank" rel="noopener"><img src="etc/signature-light.svg" alt="by Syntaric" width="119" height="24"></a>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#platform">Identity registry</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#communities">Communities</a></li>
+        <li><a href="#console">Console</a></li>
+        <li><a href="#standards">Standards</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>The Syntaric family</h4>
+      <ul>
+        <li><a href="https://open-fhir.com/">openFHIR</a></li>
+        <li><a href="https://unio.syntaric.com/">Unio</a></li>
+        <li><a href="https://syntaric.com/">Syntaric</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="https://www.linkedin.com/in/andrejcgasper/">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Syntaric</span>
+    <span>HL7 and FHIR are registered trademarks of Health Level Seven International. IHE is a registered trademark of IHE International.</span>
+    <!-- CC BY asks for the author, the licence, a link and a note that the photograph was changed. See README, "Photography". -->
+    <span class="footer-credit">The photograph at the top of the page is based on <a href="https://www.flickr.com/photos/aukirk/16124468700/" rel="noopener">“Back Again...”</a> by Austin Kirk, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>. It is mirrored and toned, and the patient on the label is fictional.</span>
+  </div>
+</footer>
+
+</body>
+</html>
