@@ -1,0 +1,31 @@
+# Capture stack for the landing page: fictional domains in the 2.999 example OID range, four clients, and the
+# console with sign-in.
+idem:
+  base-url: https://idem.example.org/fhir
+  console:
+    enabled: true
+    issuer-uri: http://keycloak.localhost:18180/realms/care
+  domains:
+    - system: urn:oid:2.999.0.1
+      name: National number
+      trusted: true
+      one-per-person: true
+      release-to: [hospital-a, hospital-b, record-viewer]
+    - system: urn:oid:2.999.1.1
+      name: Hospital A
+      trusted: true
+      source-client-id: hospital-a
+    - system: urn:oid:2.999.1.2
+      name: Hospital B
+      trusted: true
+      source-client-id: hospital-b
+    - system: urn:oid:2.999.1.3
+      name: Clinic C
+      trusted: true
+      source-client-id: clinic-c
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://keycloak.localhost:18180/realms/care

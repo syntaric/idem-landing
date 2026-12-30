@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Idem">
+<!-- The Idem mark: two equal leaves that cross. What they share is drawn in a third tone.
+     For dark grounds. -->
+  <defs><clipPath id="idem-leaf"><path d="M0,30 C12,11 36,-3 60,3 C76,7 88,6 100,-5 C96,22 75,40 49,38 C31,36.5 14,38 0,30Z" transform="translate(4 36) rotate(-19 50 18) scale(1.12)"/></clipPath></defs>
+  <g transform="translate(60 60) scale(1.15) translate(-58.95 -60)">
+    <path d="M0,30 C12,11 36,-3 60,3 C76,7 88,6 100,-5 C96,22 75,40 49,38 C31,36.5 14,38 0,30Z" fill="#ffffff" transform="translate(4 36) rotate(-19 50 18) scale(1.12)"/>
+    <path d="M0,30 C12,11 36,-3 60,3 C76,7 88,6 100,-5 C96,22 75,40 49,38 C31,36.5 14,38 0,30Z" fill="#a9a1f2" transform="translate(4 84) rotate(19 50 -18) scale(1.12 -1.12)"/>
+    <g clip-path="url(#idem-leaf)"><path d="M0,30 C12,11 36,-3 60,3 C76,7 88,6 100,-5 C96,22 75,40 49,38 C31,36.5 14,38 0,30Z" fill="#d6d2fa" transform="translate(4 84) rotate(19 50 -18) scale(1.12 -1.12)"/></g>
+  </g>
+</svg>

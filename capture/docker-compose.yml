@@ -1,0 +1,73 @@
+# A throwaway Idem for the console captures on the landing page: PostgreSQL, Keycloak for the sign-in and the
+# clients' tokens, and an Idem image that has the console. Nothing here is a template for a deployment: the
+# secrets are in the repository.
+#
+#   docker compose -p idem-landing-capture up -d --wait      the console at http://localhost:18080/ui/
+#   ./feed.sh && node shots.mjs
+#   docker compose -p idem-landing-capture down -v
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: idem
+      POSTGRES_USER: idem
+      POSTGRES_PASSWORD: idem
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "idem"]
+      interval: 2s
+      retries: 30
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.1
+    command: ["start-dev", "--import-realm"]
+    environment:
+      # The issuer has the same address for the browser and for Idem. Browsers take every name under localhost
+      # for this computer, and Idem finds it by the alias below.
+      KC_HOSTNAME: http://keycloak.localhost:18180
+      KC_HTTP_PORT: 18180
+      KC_HEALTH_ENABLED: "true"
+    volumes:
+      - ./config/realm.json:/opt/keycloak/data/import/realm.json:ro
+    networks:
+      default:
+        aliases: [keycloak.localhost]
+    ports:
+      - "127.0.0.1:18180:18180"
+    healthcheck:
+      # the image has no curl
+      test:
+        - CMD
+        - bash
+        - -c
+        - exec 3<>/dev/tcp/localhost/9000 && printf 'GET /health/ready HTTP/1.0\r\n\r\n' >&3 && grep -q '"UP"' <&3
+      interval: 3s
+      timeout: 5s
+      retries: 60
+  idem:
+    # The console is in Idem from 1.2.0 on. Until that image is released: build one in the Idem repository
+    # (docker compose build gives idem:local) and name it here.
+    image: ${IDEM_IMAGE:-ghcr.io/syntaric/idem:1.2.0}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    environment:
+      IDEM_DB_TYPE: postgres
+      IDEM_POSTGRES_URL: jdbc:postgresql://postgres:5432/idem
+      IDEM_POSTGRES_USER: idem
+      IDEM_POSTGRES_PASSWORD: idem
+    volumes:
+      - ./config/application.yml:/app/config/application.yml:ro
+    ports:
+      - "127.0.0.1:18080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8080/actuator/health"]
+      interval: 3s
+      retries: 40
+# Under a VPN that routes 10/8, 172.16/12 and 192.168/16, Docker finds no free subnet of its own. This pins
+# the stack to a CGNAT range, as the Unio capture stack does.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 100.100.7.0/24
